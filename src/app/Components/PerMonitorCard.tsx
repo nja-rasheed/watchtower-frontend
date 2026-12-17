@@ -88,25 +88,64 @@ export default function PerMonitorCard({ monitor, setAddMonitorForm, setIsEditin
 
     return (
         <div className="grid grid-cols-1 gap-4">
-            <div className="flex flex-wrap justify-between items-center bg-gray-900 rounded-xl p-4">
-                <h4 className="w-full font-semibold">MONITOR DETAILS:</h4>
-                <h4 className="truncate">Name: {monitor.name}</h4>
-                <h4 className="truncate">URL: {monitor.url}</h4>
-                <h4 className="truncate">Interval Check Time: {monitor.interval_check_time}</h4>
-                <Button onClick={() => {
-                    setIsEditing(true)
-                    setEditingMonitor(monitor)
-                    setAddMonitorForm(true)
-                }}>Edit</Button>
+            {/* Details */}
+            <div className="flex flex-wrap justify-between items-center gap-4 bg-[#8A8A8A] rounded-xl p-4">
+                <h4 className="w-full font-semibold text-black text-center tracking-wide text-sm">
+                    MONITOR DETAILS
+                </h4>
+                <p className="text-sm text-white min-w-0 max-w-xs truncate">
+                    <span className="font-semibold text-gray-900">Name:</span>{" "}
+                    {monitor.name}
+                </p>
+                <p className="text-sm text-white min-w-0 max-w-xs truncate">
+                    <span className="font-semibold text-gray-900">Url:</span>{" "}
+                    {monitor.url}
+                </p>
+                <p className="text-sm text-white">
+                    <span className="font-semibold text-gray-900">Interval (s):</span>{" "}
+                    {monitor.interval_check_time}
+                </p>
+
+                <button
+                    className="text-sm text-black cursor-pointer bg-[#D4D4D4] rounded-lg px-3 py-1 border border-black transition-colors hover:bg-[#B8B3B2]"
+                    onClick={() => {
+                        setIsEditing(true);
+                        setEditingMonitor(monitor);
+                        setAddMonitorForm(true);
+                    }}
+                >
+                    Edit
+                </button>
             </div>
-            <div className="flex flex-wrap justify-between items-center gap-4 bg-gray-900 rounded-xl p-4">
-                <h4 className="mr-auto font-semibold">MONITOR ACTIONS</h4>
-                <Button onClick={() => deleteMonitor(monitor.id)} disabled={isDeleting}>{isDeleting ? "Deleting..." : "Delete"}</Button>
-                <Button onClick={() => monitorCheckNow(monitor.id)} disabled={isChecking}>{isChecking ? "Checking..." : "Check Now"}</Button>
-                <Link href={`/monitors/${monitor.id}`} className='inline-flex items-center justify-center gap-2 rounded-xl font-medium transition focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed bg-gray-600 hover:bg-gray-800 text-slate-100 border border-gray-300 px-4 py-2.5 text-sm'>View Details</Link>
-            </div>
-            {checkLog ? <CheckLogCard checkLog={checkLog} /> : <div className="bg-gray-900 rounded-xl p-4"><h6 className="font-semibold">Checklog: </h6><p>No checklog to show...</p></div>}
-            {stats ? <StatsCard stats={stats} /> : <p className="bg-gray-900 rounded-xl p-4">No Stats found...</p>}
-        </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap justify-between items-center gap-3 bg-[#8A8A8A] rounded-xl p-4">
+                <h4 className="mr-auto text-black text-sm">MONITOR ACTIONS</h4>
+                <button
+                    className="text-sm text-black cursor-pointer bg-[#D4D4D4] rounded-lg px-3 py-1 border border-black transition-colors hover:bg-[#B8B3B2] disabled:opacity-50 disabled:cursor-not-allowed"
+                    onClick={() => deleteMonitor(monitor.id)}
+                    disabled={isDeleting}
+                >
+                    {isDeleting ? "Deleting..." : "Delete"}
+                </button>
+                <button
+                    className="text-sm text-black cursor-pointer bg-[#D4D4D4] rounded-lg px-3 py-1 border border-black transition-colors hover:bg-[#B8B3B2] disabled:opacity-50 disabled:cursor-not-allowed"
+                    onClick={() => monitorCheckNow(monitor.id)}
+                    disabled={isChecking}
+                >
+                    {isChecking ? "Checking..." : "Check Now"}
+                </button>
+                <Link
+                    href={`/monitors/${monitor.id}`}
+                    className="text-sm text-black cursor-pointer bg-[#D4D4D4] rounded-lg px-3 py-1 border border-black transition-colors hover:bg-[#B8B3B2]"
+                >
+                    View Details
+                </Link>
+
+            </div >
+            {checkLog ? <CheckLogCard checkLog={checkLog} /> : <div className="bg-[#8A8A8A] rounded-xl p-4"><h6 className="font-semibold text-black">Checklog: </h6><p className="text-white">No checklog to show...</p></div>
+            }
+            {stats ? <StatsCard stats={stats} /> : <p className="bg-[#8A8A8A] rounded-xl p-4 text-white">No Stats found...</p>}
+        </div >
     )
 }

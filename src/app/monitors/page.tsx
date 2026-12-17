@@ -5,6 +5,7 @@ import { Monitor } from "../types/monitor"
 import PerMonitorCard from "../Components/PerMonitorCard"
 import { fetchMonitors } from "@/lib/api"
 import Button from "../Components/ui/Button"
+import Link from "next/link"
 
 export default function Monitors() {
     const [monitors, setMonitors] = useState<Monitor[]>([])
@@ -38,14 +39,14 @@ export default function Monitors() {
     useEffect(() => { get_monitors() }, [])
 
     return (
-        <div className="min-h-screen bg-slate-800 text-slate-100">
-            <div className="flex items-center justify-between bg-gray-500 p-4">
-                <h2 className="font-semibold">MONITORS</h2>
-                <Button size="md" onClick={() => {
+        <div className="min-h-screen bg-white text-slate-900">
+            <div className="flex flex-wrap items-center justify-between bg-[#BDB7B5] p-2 md:p-4">
+                <Link href={"/"} className="text-xs font-semibold">WATCHTOWER</Link>
+                <button className="text-sm cursor-pointer hover:scale-105" onClick={() => {
                     setIsEditing(false);
                     setEditingMonitor(null);
                     setAddMonitorForm(true)
-                }}>Add Monitor</Button>
+                }}>Add Monitor</button>
             </div>
             {isLoading ?
                 <div className="min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4">
@@ -54,9 +55,10 @@ export default function Monitors() {
                     </p>
                 </div> :
                 <div className="grid grid-cols-1 gap-6 p-6">
+                    <span className="text-center">MONITORS</span>
                     {
                         monitors.length > 0 ?
-                            monitors.slice(0, limit).map((monitor) => <div key={monitor.id} className="rounded-lg border border-gray-500 p-4 shadow-sm bg-slate-600">
+                            monitors.slice(0, limit).map((monitor) => <div key={monitor.id} className="rounded-lg border border-gray-500 p-4 shadow-sm bg-[#D4D4D4]">
                                 <PerMonitorCard monitor={monitor} setAddMonitorForm={setAddMonitorForm} setIsEditing={setIsEditing} monitorReload={get_monitors} setEditingMonitor={setEditingMonitor} />
                             </div>) :
                             <p>No Monitors found</p>
@@ -67,19 +69,11 @@ export default function Monitors() {
                         monitors.length > INITIAL_LIMIT && (
                             <div className="flex justify-center gap-3">
                                 {limit < monitors.length && (
-                                    <Button
-                                        onClick={() => setLimit((prev) => Math.min(prev + STEP, monitors.length))}
-                                    >
-                                        View More
-                                    </Button>
+                                    <button onClick={() => setLimit((prev) => Math.min(prev + STEP, monitors.length))} className="text-sm cursor-pointer hover:scale-105 underline"> View More</button>
                                 )}
 
                                 {limit > INITIAL_LIMIT && (
-                                    <Button
-                                        onClick={() => setLimit(INITIAL_LIMIT)}
-                                    >
-                                        Show Less
-                                    </Button>
+                                    <button onClick={() => setLimit(INITIAL_LIMIT)} className="text-sm cursor-pointer hover:scale-105 underline"> Show Less</button>
                                 )}
                             </div>
                         )
