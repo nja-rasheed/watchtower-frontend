@@ -28,10 +28,12 @@ const features = [
 const stats: MonitorStats[] = [
   {
     monitor_id: 10,
-    total_checks: 25,
-    uptime_percentage: 78.5,
-    avg_response_time_ms: 1296,
-    current_status: "UP"
+    stats: {
+      total_checks: 25,
+      uptime_percentage: 78.5,
+      avg_response_time_ms: 1296,
+      current_status: "UP"
+    }
   }
 ]
 
