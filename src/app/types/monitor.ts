@@ -1,8 +1,21 @@
+export interface MonitorStatsRaw {
+    total_checks: number;
+    uptime_percentage: number;
+    avg_response_time_ms: number;
+    current_status: "UP" | "DOWN";
+}
+
+export interface MonitorStats {
+    monitor_id: number;
+    stats: MonitorStatsRaw
+};
+
 export interface Monitor {
     id: number
     name: string
     url: string
     interval_check_time: number
+    stats: MonitorStatsRaw
 }
 
 export interface Checklog {
@@ -14,14 +27,6 @@ export interface Checklog {
     error_type: string | null
     checked_at: string
 }
-
-export interface MonitorStats {
-    monitor_id: number;
-    total_checks: number;
-    uptime_percentage: number;
-    avg_response_time_ms: number;
-    current_status: "UP" | "DOWN";
-};
 
 export interface Incident {
     id: number

@@ -40,7 +40,7 @@ export async function fetchMonitor(monitor_id: number | string): Promise<Monitor
 
     const response = await fetch(`${getBaseUrl()}/urls/${monitor_id}`)
     if (!response.ok) {
-        throw new Error(`Failed to Get stats: ${response.status}`);
+        throw new Error(`Failed to Get monitor: ${response.status}`);
     }
     return response.json()
 }

@@ -18,7 +18,7 @@ interface MonitorCardProps {
 
 export default function PerMonitorCard({ monitor, setAddMonitorForm, setIsEditing, monitorReload, setEditingMonitor }: MonitorCardProps) {
     const [checkLog, setChecklog] = useState<Checklog | null>(null)
-    const [stats, setStats] = useState<MonitorStats | null>(null)
+    const [stats, setStats] = useState<MonitorStats>({ monitor_id: monitor.id, stats: monitor.stats })
     const [isChecking, setIsCheking] = useState(false)
     const [isDeleting, setIsDeleting] = useState(false)
 
@@ -84,7 +84,9 @@ export default function PerMonitorCard({ monitor, setAddMonitorForm, setIsEditin
         }
     }
 
-    useEffect(() => { getStats(monitor.id) }, [monitor.id])
+    useEffect(() => {
+        //getStats(monitor.id) 
+    }, [monitor.id])
 
     return (
         <div className="grid grid-cols-1 gap-4">
