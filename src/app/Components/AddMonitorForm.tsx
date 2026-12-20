@@ -39,7 +39,6 @@ export default function AddMonitorForm({ setAddMonitorForm, onMonitorAdded, moni
             setName("")
             setUrl("")
             setIntervalCheckTime("")
-            console.log(data)
             setAddMonitorForm(false)
         }
         catch (error: unknown) {

@@ -6,12 +6,16 @@ import PerMonitorCard from "../Components/PerMonitorCard"
 import { fetchMonitors } from "@/lib/api"
 import Button from "../Components/ui/Button"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { supabase } from "@/lib/supabase"
 
 export default function Monitors() {
+    const router = useRouter()
     const [monitors, setMonitors] = useState<Monitor[]>([])
     const [addMonitorForm, setAddMonitorForm] = useState(false)
     const [isLoading, setIsLoading] = useState(false)
     const [isEditing, setIsEditing] = useState(false)
+    const [isLoggingOut, setIsLoggingOut] = useState(false)
     const [editingMonitor, setEditingMonitor] = useState<Monitor | null>(null)
     const [limit, setLimit] = useState(4)
     const INITIAL_LIMIT = 4
@@ -36,18 +40,34 @@ export default function Monitors() {
         }
     }
 
+    async function handleLogOut() {
+        setIsLoggingOut(true)
+        await supabase.auth.signOut()
+        router.replace("/login")
+        setIsLoggingOut(false)
+    }
+
     useEffect(() => { get_monitors() }, [])
 
     return (
         <div className="min-h-screen bg-white text-slate-900">
             <div className="flex flex-wrap items-center justify-between bg-[#BDB7B5] p-2 md:p-4">
                 <Link href={"/"} className="text-xs font-semibold">WATCHTOWER</Link>
-                <button className="text-sm cursor-pointer hover:scale-105" onClick={() => {
-                    setIsEditing(false);
-                    setEditingMonitor(null);
-                    setAddMonitorForm(true)
-                }}>Add Monitor</button>
+
+                <div className="flex items-center gap-4">
+                    <button className="text-sm cursor-pointer hover:scale-105" onClick={() => {
+                        setIsEditing(false);
+                        setEditingMonitor(null);
+                        setAddMonitorForm(true);
+                    }}>
+                        Add Monitor
+                    </button>
+                    <button className="text-sm cursor-pointer hover:scale-105" onClick={handleLogOut}>
+                        {isLoggingOut ? "Logging Out..." : "Log Out"}
+                    </button>
+                </div>
             </div>
+
             {isLoading ?
                 <div className="min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4">
                     <p className="text-center text-lg">

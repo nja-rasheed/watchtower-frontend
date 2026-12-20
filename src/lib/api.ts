@@ -1,4 +1,5 @@
 import { MonitorStats, Checklog, Incident, Monitor } from "@/app/types/monitor";
+import { supabase } from "./supabase";
 
 export function getBaseUrl(): string {
     const baseUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -27,8 +28,22 @@ export function formatDuration(totalSeconds: number | null | undefined): string 
     return parts.join(' ');
 }
 
+export async function authFetch(path: string, options: RequestInit = {}) {
+    const { data: { session } } = await supabase.auth.getSession();
+    const token = session?.access_token;
+
+    return fetch(`${getBaseUrl()}${path}`, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            ...(options.headers || {}),
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+    });
+}
+
 export async function fetchMonitors(): Promise<Monitor[]> {
-    const response = await fetch(`${getBaseUrl()}/urls`)
+    const response = await authFetch(`/urls`)
     if (!response.ok) {
         throw new Error(`HTTP error! Status: ${response.status}`);
     }
@@ -38,7 +53,7 @@ export async function fetchMonitors(): Promise<Monitor[]> {
 
 export async function fetchMonitor(monitor_id: number | string): Promise<Monitor> {
 
-    const response = await fetch(`${getBaseUrl()}/urls/${monitor_id}`)
+    const response = await authFetch(`/urls/${monitor_id}`)
     if (!response.ok) {
         throw new Error(`Failed to Get monitor: ${response.status}`);
     }
@@ -57,7 +72,7 @@ export async function addMonitorApi(payload: { name: string, url: string, interv
     } catch {
         throw new Error("Invalid URL format");
     }
-    const response = await fetch(`${getBaseUrl()}/addurl`, {
+    const response = await authFetch(`/addurl`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -86,7 +101,7 @@ export async function editMonitorApi(payload: { monitor_id: number, name: string
     } catch {
         throw new Error("Invalid URL format");
     }
-    const response = await fetch(`${getBaseUrl()}/url/${payload.monitor_id}`, {
+    const response = await authFetch(`/url/${payload.monitor_id}`, {
         method: 'PATCH',
         headers: {
             'Content-Type': 'application/json',
@@ -104,7 +119,7 @@ export async function editMonitorApi(payload: { monitor_id: number, name: string
 }
 
 export async function deleteMonitorApi(monitor_id: number | string) {
-    const response = await fetch(`${getBaseUrl()}/url/${monitor_id}`, {
+    const response = await authFetch(`/url/${monitor_id}`, {
         method: 'DELETE'
     })
     if (!response.ok) {
@@ -114,7 +129,7 @@ export async function deleteMonitorApi(monitor_id: number | string) {
 }
 
 export async function monitorCheck(monitor_id: number | string): Promise<Checklog> {
-    const response = await fetch(`${getBaseUrl()}/checkurl/${monitor_id}`, {
+    const response = await authFetch(`/checkurl/${monitor_id}`, {
         method: 'POST'
     })
     if (!response.ok) {
@@ -124,7 +139,7 @@ export async function monitorCheck(monitor_id: number | string): Promise<Checklo
 }
 
 export async function fetchMonitorStats(monitorId: number | string): Promise<MonitorStats> {
-    const response = await fetch(`${getBaseUrl()}/urls/${monitorId}/stats`);
+    const response = await authFetch(`/urls/${monitorId}/stats`);
     if (!response.ok) {
         throw new Error(`Failed to fetch stats: ${response.status}`);
     }
@@ -132,7 +147,7 @@ export async function fetchMonitorStats(monitorId: number | string): Promise<Mon
 }
 
 export async function fetchMonitorLogs(monitorId: number | string): Promise<Checklog[]> {
-    const response = await fetch(`${getBaseUrl()}/urls/${monitorId}/logs`);
+    const response = await authFetch(`/urls/${monitorId}/logs`);
     if (!response.ok) {
         throw new Error(`Failed to fetch logs: ${response.status}`);
     }
@@ -140,7 +155,7 @@ export async function fetchMonitorLogs(monitorId: number | string): Promise<Chec
 }
 
 export async function fetchMonitorIncidents(monitorId: number | string): Promise<Incident[]> {
-    const response = await fetch(`${getBaseUrl()}/urls/${monitorId}/incidents`);
+    const response = await authFetch(`/urls/${monitorId}/incidents`);
     if (!response.ok) {
         throw new Error(`Failed to fetch incidents: ${response.status}`);
     }

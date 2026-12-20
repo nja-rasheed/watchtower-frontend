@@ -2,7 +2,7 @@ export interface MonitorStatsRaw {
     total_checks: number;
     uptime_percentage: number;
     avg_response_time_ms: number;
-    current_status: "UP" | "DOWN";
+    current_status: "UP" | "DOWN" | "UNKNOWN";
 }
 
 export interface MonitorStats {

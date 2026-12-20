@@ -7,15 +7,19 @@ import StatsCard from "@/app/Components/StatsCard";
 import CheckLogCard from "@/app/Components/CheckLogCard";
 import IncidentCard from "@/app/Components/IncidentCard";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase";
 
 function MonitorContent() {
     const params = useParams<{ id: string }>();
     const monitor_id = params.id;
+    const router = useRouter()
     const [monitor, setMonitor] = useState<Monitor | null>(null);
     const [checklogs, setChecklogs] = useState<Checklog[] | []>([])
     const [stats, setStats] = useState<MonitorStats | null>(null)
     const [incidents, setIncidents] = useState<Incident[] | []>([])
     const [isLoading, setIsLoading] = useState(false)
+    const [isLoggingOut, setIsLoggingOut] = useState(false)
     const INITIAL_LIMIT = 10
     const STEP = 2
     const [limit, setLimit] = useState(INITIAL_LIMIT)
@@ -38,6 +42,13 @@ function MonitorContent() {
     async function getIncidents() {
         const data = await fetchMonitorIncidents(monitor_id)
         setIncidents(data)
+    }
+
+    async function handleLogOut() {
+        setIsLoggingOut(true)
+        await supabase.auth.signOut()
+        router.replace("/login")
+        setIsLoggingOut(false)
     }
 
     useEffect(() => {
@@ -68,6 +79,7 @@ function MonitorContent() {
             <div className="flex flex-wrap items-center justify-between bg-[#BDB7B5] p-2 md:p-4">
                 <Link href="/" className="text-xs font-semibold">WATCHTOWER</Link>
                 <Link href="/monitors" className="text-sm cursor-pointer hover:scale-105">Back to Dashboard</Link>
+                <button className="text-sm cursor-pointer hover:scale-105" onClick={handleLogOut}>{isLoggingOut ? "Logging Out..." : "Log Out"}</button>
             </div>
             {isLoading ?
                 <div className="min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4">
