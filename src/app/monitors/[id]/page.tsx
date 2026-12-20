@@ -78,8 +78,10 @@ function MonitorContent() {
         <div className="min-h-screen bg-white text-slate-900">
             <div className="flex flex-wrap items-center justify-between bg-[#BDB7B5] p-2 md:p-4">
                 <Link href="/" className="text-xs font-semibold">WATCHTOWER</Link>
-                <Link href="/monitors" className="text-sm cursor-pointer hover:scale-105">Back to Dashboard</Link>
-                <button className="text-sm cursor-pointer hover:scale-105" onClick={handleLogOut}>{isLoggingOut ? "Logging Out..." : "Log Out"}</button>
+                <div className="flex items-center gap-4">
+                    <Link href="/monitors" className="text-sm cursor-pointer hover:scale-105">Back to Dashboard</Link>
+                    <button className="text-sm cursor-pointer hover:scale-105" onClick={handleLogOut}>{isLoggingOut ? "Logging Out..." : "Log Out"}</button>
+                </div>
             </div>
             {isLoading ?
                 <div className="min-h-[calc(100vh-4.5rem)] flex items-center justify-center p-4">
