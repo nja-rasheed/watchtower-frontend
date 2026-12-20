@@ -5,6 +5,7 @@ import { Checklog, Incident, MonitorStats } from "./types/monitor";
 import CheckLogCard from "./Components/CheckLogCard";
 import IncidentCard from "./Components/IncidentCard";
 import Image from "next/image";
+import NavBar from "./Components/NavBar";
 
 const features = [
   {
@@ -63,10 +64,7 @@ const incidents: Incident[] = [
 export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen bg-white text-black">
-      <div className="flex flex-wrap p-2 md:p-4 justify-between items-center bg-[#BDB7B5] w-full">
-        <h4 className="mr-auto text-sm font-semibold">WATCHTOWER</h4>
-        <Link href={"/monitors"} className="text-sm hover:scale-105">Monitors</Link>
-      </div>
+      <NavBar />
       <div className="flex flex-col gap-4">
         <div className="flex flex-col items-center gap-4 pt-[5vh] text-center md:pt-[10vh] bg-[#D4D4D4] mt-4 pb-4">
           <Image src="/Logo.png" alt="Company logo" width={250} height={250} className="object-contain" />

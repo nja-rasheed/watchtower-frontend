@@ -3,28 +3,22 @@ import Link from "next/link"
 import { supabase } from "@/lib/supabase"
 import { useEffect, useState } from "react"
 
-interface NavBarProps {
-    children?: React.ReactNode
-}
 
-export default function NavBar({ children }: NavBarProps) {
-    const [loggedIn, setLoggedIn] = useState(false)
+export default function NavBar() {
+    const [loggedIn, setLoggedIn] = useState<boolean | null>(null)
     useEffect(() => {
-        const checkSession = async () => {
-            const { data: { session } } = await supabase.auth.getSession()
-            if (!session) {
-                setLoggedIn(false)
-                return;
-            }
-            setLoggedIn(true)
-        }
-    })
+        const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+            setLoggedIn(Boolean(session))
+        })
+
+        return () => subscription.unsubscribe()
+    }, [])
 
     return (
-        <div className="flex flex-wrap items-center justify-between bg-[#BDB7B5] p-2 md:p-4">
-            <Link href={"/"} className="text-xs font-semibold text-black">WATCHTOWER</Link>
+        <div className="flex flex-wrap p-2 md:p-4 justify-between items-center bg-[#BDB7B5] w-full">
+            <h4 className="mr-auto text-sm font-semibold">WATCHTOWER</h4>
             {
-                loggedIn ? <Link href={"/monitors"} className="text-sm cursor-pointer hover:scale-105">Dashboard</Link> :
+                loggedIn === null ? null : loggedIn ? <Link href={"/monitors"} className="text-sm cursor-pointer hover:scale-105">Dashboard</Link> :
                     <div className="flex items-center gap-4">
                         <Link href={"/login"} className="text-sm cursor-pointer hover:scale-105">Login</Link>
                         <Link href={"/signup"} className="text-sm cursor-pointer hover:scale-105">Sign Up</Link>
