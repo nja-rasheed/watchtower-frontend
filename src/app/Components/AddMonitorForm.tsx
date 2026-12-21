@@ -117,7 +117,7 @@ export default function AddMonitorForm({ setAddMonitorForm, onMonitorAdded, moni
                     <label className=''>Monitor URL: </label>
                     <input placeholder="Enter your monitor url..." value={url} onChange={(e) => setUrl(e.target.value)} className={inputClass} />
                     <label className=''>Monitor Interval Check Time: </label>
-                    <input placeholder="Enter the interval check time..." type='number' min={1} value={interval_check_time} onChange={(e) => setIntervalCheckTime(e.target.value === "" ? "" : Number(e.target.value))} className={inputClass} />
+                    <input placeholder="Enter the interval check time..." type='number' min={10} value={interval_check_time} onChange={(e) => setIntervalCheckTime(e.target.value === "" ? "" : Number(e.target.value))} className={inputClass} />
                 </div>
                 {error && <p className="text-sm text-red-300">{error}</p>}
                 <div className='flex justify-end pt-2'>
